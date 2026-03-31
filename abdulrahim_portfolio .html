@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abdulrahim Qureshi – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off: #f7f6f4;
+    --gray-100: #f0eeeb;
+    --gray-200: #e2dfd9;
+    --gray-400: #a09d97;
+    --gray-700: #4a4845;
+    --black: #1a1917;
+    --accent: #2c5f8a;
+    --accent-light: #e8f0f7;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--black);
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-700);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    background: var(--off);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #dce8f2 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 800px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--black);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: var(--gray-700);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 44px;
+    opacity: 0; animation: fadeUp 0.7s 0.45s forwards;
+  }
+  .pill {
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    color: var(--gray-700);
+  }
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 6px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #234e73; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(44,95,138,0.25); }
+  .btn-outline { background: transparent; color: var(--black); border: 1.5px solid var(--gray-200); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* SECTIONS */
+  section { padding: 96px 48px; }
+  section:nth-child(even) { background: var(--off); }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.1; letter-spacing: -0.5px;
+    margin-bottom: 48px;
+  }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-text p { color: var(--gray-700); line-height: 1.75; margin-bottom: 16px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px; padding: 24px;
+    transition: box-shadow 0.2s;
+  }
+  .stat-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .stat-num {
+    font-family: var(--serif); font-size: 36px;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 12px; font-weight: 500; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px; padding: 36px;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,0.09); transform: translateY(-3px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 20px;
+  }
+  .project-tag {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-light);
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 14px;
+  }
+  .project-card h3 {
+    font-family: var(--serif); font-size: 22px;
+    margin-bottom: 12px; line-height: 1.2;
+  }
+  .project-card p { color: var(--gray-700); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+  .project-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .skill-tag {
+    font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 4px;
+    background: var(--gray-100); color: var(--gray-700);
+  }
+  .project-link {
+    font-size: 13px; font-weight: 600;
+    color: var(--accent); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 10px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-group {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px; padding: 28px;
+  }
+  .skill-group h4 {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 14px; color: var(--gray-700);
+  }
+  .skill-item:last-child { border-bottom: none; }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-title { margin-bottom: 16px; }
+  .contact-sub { color: var(--gray-700); margin-bottom: 40px; font-size: 16px; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--gray-200);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--gray-400);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 18px; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 64px; }
+    .about-grid, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">A. Rahim Qureshi</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Open to Internships · Summer 2026</div>
+    <h1>Data-driven <em>analyst</em><br>in the making.</h1>
+    <p class="hero-sub">MIS student at Metropolitan State University with a 4.0 GPA. I turn raw data into decisions — through Excel dashboards, SQL queries, and real-world e-commerce operations.</p>
+    <div class="hero-pills">
+      <span class="pill">📊 Data Analysis</span>
+      <span class="pill">🗄️ SQL & Databases</span>
+      <span class="pill">📈 Power BI</span>
+      <span class="pill">🛒 E-commerce Ops</span>
+      <span class="pill">⚙️ Systems Analysis</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-title">Analytical thinker.<br>Real-world operator.</div>
+        <p>I'm a junior MIS student at Metropolitan State University maintaining a 4.0 GPA while running a live Amazon FBA & FBM business — applying classroom knowledge to real operations every day.</p>
+        <p>My background spans data analysis, inventory systems, warehouse operations, and customer-facing roles. I'm pursuing internships in Data Analytics, Business Analysis, and IT Systems where I can contribute and grow.</p>
+        <p>Currently working toward my Google Data Analytics and Microsoft Power BI (PL-300) certifications.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">4.0</div>
+          <div class="stat-label">GPA at Metro State</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Active SKUs Managed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$2K+</div>
+          <div class="stat-label">Revenue Generated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Top 5</div>
+          <div class="stat-label">BPA National Placement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <div class="section-title">Work that shows<br>what I can do.</div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">📋</div>
+        <div class="project-tag">MIS · Decision Support</div>
+        <h3>Decision Support System – Business Case Analysis</h3>
+        <p>Built a full Decision Support System (DSS) in Excel for a structured business case. Modeled multiple scenarios using one-variable data tables to evaluate outcomes, then presented findings in a formal PowerPoint report. Earned the highest score in the group evaluation.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Microsoft Excel</span>
+          <span class="skill-tag">Data Tables</span>
+          <span class="skill-tag">Scenario Modeling</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">Systems Analysis</span>
+        </div>
+        <a href="#" class="project-link">View Details →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">📊</div>
+        <div class="project-tag">Data Analytics · Excel</div>
+        <h3>Amazon FBA Sales & Inventory Dashboard</h3>
+        <p>Designed a multi-tab Excel dashboard to track sales, inventory levels, COGS, FBA fees, and net profit across 3+ product categories in real time. Leveraged XLOOKUP, PivotTables, and conditional formatting to automate reporting — cutting manual work by ~2 hours per week.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Excel / XLOOKUP</span>
+          <span class="skill-tag">PivotTables</span>
+          <span class="skill-tag">Dashboard Design</span>
+          <span class="skill-tag">Inventory Analytics</span>
+          <span class="skill-tag">Data Automation</span>
+        </div>
+        <a href="#" class="project-link">View Details →</a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🛒</div>
+        <div class="project-tag">E-commerce · Operations</div>
+        <h3>Amazon FBA Business – Product Research & Launch</h3>
+        <p>End-to-end launch of an Amazon FBA/FBM operation across 20+ SKUs. Used Seller Central analytics to identify niches, built Excel ROI models to vet products, and optimized listings for conversion. Achieved 25–35% margins and $2,000+ in revenue in the first several months.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Amazon Seller Central</span>
+          <span class="skill-tag">ROI Modeling</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Operations</span>
+          <span class="skill-tag">Data-Driven Decisions</span>
+        </div>
+        <a href="#" class="project-link">View Details →</a>
+      </div>
+
+      <div class="project-card reveal" style="border-style: dashed; background: var(--off);">
+        <div class="project-icon" style="background: var(--gray-100);">🔜</div>
+        <div class="project-tag" style="background: var(--gray-100); color: var(--gray-400);">Coming Soon</div>
+        <h3 style="color: var(--gray-400);">Power BI Analytics Dashboard</h3>
+        <p style="color: var(--gray-400);">An interactive Power BI report built around a real dataset — visualizing trends, KPIs, and insights with slicers and drill-through pages. In progress alongside PL-300 certification prep.</p>
+        <div class="project-skills">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">DAX</span>
+          <span class="skill-tag">Data Visualization</span>
+          <span class="skill-tag">KPI Reporting</span>
+        </div>
+        <a href="#" class="project-link" style="color: var(--gray-400);">In Progress →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <div class="section-title">Tools & technologies<br>I work with.</div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h4>Data & Analytics</h4>
+        <div class="skill-item"><span class="skill-dot"></span>Microsoft Excel (Advanced)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Power BI</div>
+        <div class="skill-item"><span class="skill-dot"></span>SQL – Querying & Joins</div>
+        <div class="skill-item"><span class="skill-dot"></span>Dashboard Design</div>
+        <div class="skill-item"><span class="skill-dot"></span>Data Storytelling</div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>MIS & Systems</h4>
+        <div class="skill-item"><span class="skill-dot"></span>Systems Analysis & Design</div>
+        <div class="skill-item"><span class="skill-dot"></span>Database Management</div>
+        <div class="skill-item"><span class="skill-dot"></span>Business Process Improvement</div>
+        <div class="skill-item"><span class="skill-dot"></span>ERP / Info Systems Concepts</div>
+        <div class="skill-item"><span class="skill-dot"></span>Decision Support Systems</div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Business & Tools</h4>
+        <div class="skill-item"><span class="skill-dot"></span>Microsoft Suite (Word, PPT, Outlook)</div>
+        <div class="skill-item"><span class="skill-dot"></span>JavaScript (Fundamentals)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Amazon Seller Central</div>
+        <div class="skill-item"><span class="skill-dot"></span>Inventory & Operations Analysis</div>
+        <div class="skill-item"><span class="skill-dot"></span>Stakeholder Communication</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Let's connect.</div>
+    <p class="contact-sub">I'm actively looking for Data Analyst, Business Analyst, and IT internships. If you have an opportunity or just want to connect, I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:rahimqpersonal@gmail.com" class="btn btn-primary">✉️ Email Me</a>
+      <a href="https://linkedin.com/in/a-rahim-qureshi" target="_blank" class="btn btn-outline">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Abdulrahim Naseem Qureshi</span>
+  <span>MIS Student · Metropolitan State University</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
